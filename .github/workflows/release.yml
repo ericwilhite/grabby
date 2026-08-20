@@ -9,7 +9,7 @@ jobs:
   release:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build release artifact
         # To ship a notarized build instead, import a Developer ID certificate into the runner keychain
         # and set DEVELOPER_ID / NOTARY_PROFILE here (see docs/DEVELOPMENT.md).

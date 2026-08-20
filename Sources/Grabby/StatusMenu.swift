@@ -14,7 +14,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         super.init()
         menu.delegate = self
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Grabby")
+            button.image = MenuBarIcon.make()
             button.toolTip = "Grabby"
         }
         configureClickBehavior()

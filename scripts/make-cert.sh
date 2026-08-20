@@ -16,6 +16,11 @@ openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes \
 openssl pkcs12 -export -legacy -out "$TMP/id.p12" -inkey "$TMP/key.pem" -in "$TMP/cert.pem" -passout pass:grabby 2>/dev/null \
   || openssl pkcs12 -export -out "$TMP/id.p12" -inkey "$TMP/key.pem" -in "$TMP/cert.pem" -passout pass:grabby
 security import "$TMP/id.p12" -k "$HOME/Library/Keychains/login.keychain-db" -P grabby -T /usr/bin/codesign >/dev/null
+# Trust it for code signing. Without this macOS ignores Screen Recording grants for apps signed with it
+# (you get prompted on every capture and get wallpaper-only images). May ask for your login password.
+security add-trusted-cert -r trustRoot -p codeSign -k "$HOME/Library/Keychains/login.keychain-db" "$TMP/cert.pem"
 # Allow codesign to use the key without a per-build keychain prompt.
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "" "$HOME/Library/Keychains/login.keychain-db" >/dev/null 2>&1 || true
-echo "Created identity \"$NAME\". Build with: GRABBY_SIGN_IDENTITY=\"$NAME\" make app"
+echo "Created and trusted identity \"$NAME\". 'make app' will now use it automatically."
+echo "If you previously granted Screen Recording to an ad-hoc build, clear the stale entry with:"
+echo "  tccutil reset ScreenCapture com.grabby.Grabby"

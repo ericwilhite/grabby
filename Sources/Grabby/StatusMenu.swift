@@ -119,6 +119,14 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
         menu.addItem(.separator())
 
+        if LoginItem.isAvailable {
+            let login = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin(_:)), keyEquivalent: "")
+            login.target = self
+            login.state = LoginItem.isEnabled ? .on : .off
+            if LoginItem.requiresApproval { login.title = "Launch at Login (approve in System Settings)" }
+            menu.addItem(login)
+        }
+
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(showSettings), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
@@ -174,6 +182,17 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     @objc private func revealLast() {
         guard let url = capturer.lastSavedURL else { return }
         NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    @objc private func toggleLaunchAtLogin(_ sender: NSMenuItem) {
+        do {
+            try LoginItem.setEnabled(!LoginItem.isEnabled)
+        } catch {
+            NSApp.activate(ignoringOtherApps: true)
+            let alert = NSAlert(error: error)
+            alert.messageText = "Couldn't change Launch at Login"
+            alert.runModal()
+        }
     }
 
     @objc private func showSettings() { openSettings() }

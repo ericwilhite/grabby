@@ -100,9 +100,8 @@ final class SettingsWindowController: NSWindowController, NSTextFieldDelegate, N
             return !settings.showConfirmation
         } ?? 2
         confirmPopup.selectItem(at: idx)
-        let bundled = Bundle.main.bundleIdentifier != nil
-        launchAtLoginButton.isEnabled = bundled
-        launchAtLoginButton.state = bundled && SMAppService.mainApp.status == .enabled ? .on : .off
+        launchAtLoginButton.isEnabled = LoginItem.isAvailable
+        launchAtLoginButton.state = LoginItem.isEnabled ? .on : .off
     }
 
     private final class SectionLabel: NSTextField {}
@@ -153,11 +152,7 @@ final class SettingsWindowController: NSWindowController, NSTextFieldDelegate, N
 
     @objc private func toggleLaunchAtLogin(_ sender: NSButton) {
         do {
-            if sender.state == .on {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
+            try LoginItem.setEnabled(sender.state == .on)
         } catch {
             sender.state = sender.state == .on ? .off : .on
             let alert = NSAlert(error: error)

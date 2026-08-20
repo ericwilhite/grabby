@@ -29,7 +29,9 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>MIT License</string>
+	<string>© 2026 Eric Wilhite. MIT License.</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>Grabby needs screen recording access to take screenshots.</string>
 </dict>

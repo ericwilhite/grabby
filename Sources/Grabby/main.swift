@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         settings.ensureSaveDirectoryExists()
+        LoginItem.registerOnFirstLaunchIfAppropriate()
         capturer = Capturer(settings: settings)
 
         hotkeys = HotkeyManager()

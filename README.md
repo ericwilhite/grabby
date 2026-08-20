@@ -38,8 +38,8 @@ app's signature, so an ad-hoc build re-prompts after every rebuild. To avoid tha
 create a self-signed certificate once and build with it:
 
 ```sh
-make cert                                   # creates a "Grabby Dev" identity in your login keychain
-GRABBY_SIGN_IDENTITY="Grabby Dev" make app
+make cert      # one-time: creates a "Grabby Dev" identity in your login keychain
+make app       # bundle.sh picks it up automatically from now on
 ```
 
 ## Usage

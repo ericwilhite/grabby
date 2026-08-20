@@ -17,6 +17,11 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
-SIGN_ID="${GRABBY_SIGN_IDENTITY:--}"
+# Prefer an explicit identity, else the "Grabby Dev" identity from `make cert` if present, else ad-hoc.
+SIGN_ID="${GRABBY_SIGN_IDENTITY:-}"
+if [ -z "$SIGN_ID" ] && security find-identity -p codesigning 2>/dev/null | grep -q '"Grabby Dev"'; then
+  SIGN_ID="Grabby Dev"
+fi
+SIGN_ID="${SIGN_ID:--}"
 codesign --force --sign "$SIGN_ID" "$APP"
-echo "Built $APP (signed with: ${GRABBY_SIGN_IDENTITY:-ad-hoc})"
+echo "Built $APP (signed with: $([ "$SIGN_ID" = "-" ] && echo ad-hoc || echo "$SIGN_ID"))"
